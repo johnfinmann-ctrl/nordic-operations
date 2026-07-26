@@ -16,7 +16,7 @@
       "statusLabel": "Aktiv løsning",
       "featured": true,
       "problem": "Sikkerhedsrunderinger på papir bliver glemt eller umulige at finde igen, når arbejdstilsynet eller en kunde spørger efter dokumentation.",
-      "solution": "Registrér, dokumentér og eskalér afvigelser på under et minut — direkte fra mobilen, med automatisk historik.",
+      "solution": "Jeg har set for mange sikkerhedstjek ende i en skuffe, ingen åbner igen. SafetyScan gør det til en vane: registrér, dokumentér og eskalér afvigelser på under et minut — direkte fra mobilen.",
       "features": [
         "Mobiloptimerede sikkerhedstjek med foto-dokumentation",
         "Automatisk eskalering af kritiske afvigelser",
@@ -44,7 +44,7 @@
       "statusLabel": "Aktiv løsning",
       "featured": true,
       "problem": "Manuel styring af holdbarhed betyder gættearbejde: for meget kastes ud, eller for lidt betyder utilfredse kunder.",
-      "solution": "Scan, se dagens bestillingsforslag, bestil — på under et minut.",
+      "solution": "Jeg har stået i nok lagre til at vide, at gætværk koster penge. FreshScan giver et konkret bestillingsforslag, så beslutningen ikke længere er en mavefornemmelse.",
       "features": [
         "EAN-baseret varestyring via stregkodescanning",
         "Vejrbaseret efterspørgselsprognose",
@@ -235,7 +235,7 @@
       "statusLabel": "Aktiv løsning",
       "featured": true,
       "problem": "Beslutningstagere skal ofte vurdere en digital investering uden et klart tal for den forventede gevinst.",
-      "solution": "Få inputs giver et konkret, visuelt estimat af tidsbesparelse og økonomisk gevinst — klar til at vise videre.",
+      "solution": "Jeg bruger selv dette værktøj, når jeg skal give et ærligt bud på, om en digital investering kan betale sig. Få inputs giver et konkret, visuelt estimat — klar til at vise videre.",
       "features": [
         "Få-klik beregning uden regneark",
         "Visuel præsentation af resultatet",
@@ -262,7 +262,7 @@
       "statusLabel": "Aktiv løsning",
       "featured": true,
       "problem": "Store digitaliseringsbeslutninger kræver mere end et hurtigt overslag — de kræver flere scenarier og klare forudsætninger.",
-      "solution": "Simulér flere scenarier samtidig, og se den fulde økonomiske model bag investeringen.",
+      "solution": "Store beslutninger fortjener mere end et gæt. Simulér flere scenarier samtidig, og se den fulde økonomiske model bag investeringen.",
       "features": [
         "Scenariesimulering (best/expected/worst case)",
         "Detaljeret forudsætningsoversigt",
