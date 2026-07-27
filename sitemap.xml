@@ -49,6 +49,10 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://johnfinmann-ctrl.github.io/nordic-operations/pages/produkt.html?id=corporate-screening</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://johnfinmann-ctrl.github.io/nordic-operations/pages/produkt.html?id=safetyscan</loc>
     <priority>0.7</priority>
   </url>
@@ -97,7 +101,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://johnfinmann-ctrl.github.io/nordic-operations/pages/produkt.html?id=venstre-app</loc>
+    <loc>https://johnfinmann-ctrl.github.io/nordic-operations/pages/produkt.html?id=politik-app</loc>
     <priority>0.7</priority>
   </url>
   <url>

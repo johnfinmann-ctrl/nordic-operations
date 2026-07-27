@@ -20,9 +20,15 @@ window.NordicDataSource = (function () {
     });
   }
 
+  function withOverlay(type, list) {
+    if (window.NordicLocalCMS) return window.NordicLocalCMS.applyOverlay(type, list);
+    return list;
+  }
+
   // ---- Hver metode tjekker Supabase-flaget først. I dag er "active"
-  // altid false, så else-grenen (JSON) er den eneste, der nogensinde kører.
-  // Sprint B udfylder if-grenene med rigtige Supabase-kald.
+  // altid false, så else-grenen (JSON + lokalt CMS-overlay) er den eneste,
+  // der nogensinde kører. Sprint C udfylder if-grenene med rigtige
+  // Supabase-kald og fjerner overlay-laget (databasen bliver selv "overlayet").
 
   function getConfig(root) {
     if (cfg.active) throw new Error('Supabase-adapter er ikke implementeret endnu.');
@@ -31,18 +37,23 @@ window.NordicDataSource = (function () {
 
   function getProducts(root) {
     if (cfg.active) throw new Error('Supabase-adapter er ikke implementeret endnu.');
-    return loadJSON(root, 'data/products.json').then((d) => d.products);
+    return loadJSON(root, 'data/products.json').then((d) => withOverlay('products', d.products));
   }
 
   function getCases(root) {
     if (cfg.active) throw new Error('Supabase-adapter er ikke implementeret endnu.');
-    return loadJSON(root, 'data/cases.json').then((d) => d.cases);
+    return loadJSON(root, 'data/cases.json').then((d) => withOverlay('cases', d.cases));
   }
 
   function getNews(root) {
     if (cfg.active) throw new Error('Supabase-adapter er ikke implementeret endnu.');
-    return loadJSON(root, 'data/news.json').then((d) => d.news);
+    return loadJSON(root, 'data/news.json').then((d) => withOverlay('news', d.news));
   }
 
-  return { getConfig, getProducts, getCases, getNews, isSupabaseActive: () => cfg.active };
+  function getDocuments(root) {
+    if (cfg.active) throw new Error('Supabase-adapter er ikke implementeret endnu.');
+    return loadJSON(root, 'data/documents.json').then((d) => withOverlay('documents', d.documents));
+  }
+
+  return { getConfig, getProducts, getCases, getNews, getDocuments, isSupabaseActive: () => cfg.active };
 })();

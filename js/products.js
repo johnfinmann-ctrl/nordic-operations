@@ -87,7 +87,7 @@ window.NordicProducts = (function () {
       });
       document.head.appendChild(ld);
 
-      const features = product.features.map((f) => '<li>' + e(f) + '</li>').join('');
+      const benefits = (product.benefits || product.features || []).map((f) => '<li>' + e(f) + '</li>').join('');
       const screenshots = (product.screenshots && product.screenshots.length)
         ? '<div class="grid grid-3">' + product.screenshots.map((s) =>
             '<img src="' + root + e(s) + '" alt="Screenshot af ' + e(product.name) + '" style="border-radius:var(--radius-md);border:1px solid var(--border);">'
@@ -104,12 +104,14 @@ window.NordicProducts = (function () {
           '<p class="lead" style="font-size:var(--fs-lg);max-width:640px;">' + e(product.tagline) + '</p>' +
 
           '<div class="grid grid-2" style="margin:var(--space-5) 0;">' +
-            '<div class="card"><h3>Problemet</h3><p>' + e(product.problem) + '</p></div>' +
-            '<div class="card"><h3>Løsningen</h3><p>' + e(product.solution) + '</p></div>' +
+            '<div class="card"><h3>Problemet</h3><p>' + e(product.problem) + '</p>' +
+              (product.consequence ? '<p class="muted" style="font-size:var(--fs-sm);margin:0;">' + e(product.consequence) + '</p>' : '') +
+            '</div>' +
+            '<div class="card"><h3>Løsningen</h3><p style="margin:0;">' + e(product.solution) + '</p></div>' +
           '</div>' +
 
-          '<h2>Funktioner</h2>' +
-          '<ul style="color:var(--text-muted);line-height:2;">' + features + '</ul>' +
+          '<h2>Det får I ud af det</h2>' +
+          '<ul style="color:var(--text-muted);line-height:2;">' + benefits + '</ul>' +
 
           '<h2 style="margin-top:var(--space-5);">Pris</h2>' +
           '<div class="card" style="max-width:360px;">' +
@@ -127,7 +129,7 @@ window.NordicProducts = (function () {
 
           '<div class="card" style="margin-top:var(--space-5);text-align:center;">' +
             '<h3>' + e(product.contactCta) + '</h3>' +
-            '<a class="btn btn-primary" href="' + root + 'pages/kontakt.html?product=' + e(product.id) + '">Book en samtale</a>' +
+            '<a class="btn btn-primary" href="' + root + 'pages/kontakt.html?product=' + e(product.id) + '">Book en uforpligtende gennemgang</a>' +
           '</div>' +
         '</div>';
     });

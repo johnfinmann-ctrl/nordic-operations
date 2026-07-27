@@ -5,9 +5,9 @@
     "description": "Vi udvikler hjemmesider, apps og digitale værktøjer, som gør hverdagen enklere for lager, logistik, produktion, foreninger og SMV'er.",
     "url": "https://johnfinmann-ctrl.github.io/nordic-operations/",
     "language": "da",
-    "themeColor": "#030712"
+    "themeColor": "#030712",
+    "organizationId": "nordic-operations"
   },
-
   "branding": {
     "logoText": "Nordic",
     "logoAccent": "Operations",
@@ -31,18 +31,32 @@
       "mono": "'JetBrains Mono', monospace"
     }
   },
-
   "nav": {
     "primary": [
-      { "label": "Forside", "href": "index.html" },
+      {
+        "label": "Forside",
+        "href": "index.html"
+      },
       {
         "label": "Løsninger",
         "href": "pages/losninger.html",
         "children": [
-          { "label": "Hjemmesider", "href": "pages/hjemmeside.html" },
-          { "label": "Medlemsløsninger", "href": "pages/medlemsloesning.html" },
-          { "label": "Apps & PWA", "href": "pages/scanapps.html" },
-          { "label": "Digitale værktøjer", "href": "pages/businesscase.html" }
+          {
+            "label": "Hjemmesider",
+            "href": "pages/hjemmeside.html"
+          },
+          {
+            "label": "Medlemsløsninger",
+            "href": "pages/medlemsloesning.html"
+          },
+          {
+            "label": "Apps & PWA",
+            "href": "pages/scanapps.html"
+          },
+          {
+            "label": "Digitale værktøjer",
+            "href": "pages/businesscase.html"
+          }
         ]
       },
       {
@@ -54,52 +68,107 @@
         "label": "Brancheløsninger",
         "href": "pages/brancheloesninger.html",
         "children": [
-          { "label": "Logistik & Lager", "href": "pages/brancheloesninger.html#logistik" },
-          { "label": "Golf", "href": "pages/brancheloesninger.html#golf" },
-          { "label": "Politik", "href": "pages/brancheloesninger.html#politik" },
-          { "label": "Foreninger", "href": "pages/brancheloesninger.html#foreninger" }
+          {
+            "label": "Logistik & Lager",
+            "href": "pages/brancheloesninger.html#logistik"
+          },
+          {
+            "label": "Golf",
+            "href": "pages/brancheloesninger.html#golf"
+          },
+          {
+            "label": "Politik",
+            "href": "pages/brancheloesninger.html#politik"
+          },
+          {
+            "label": "Foreninger",
+            "href": "pages/brancheloesninger.html#foreninger"
+          }
         ]
       },
-      { "label": "Cases", "href": "pages/cases.html" },
-      { "label": "Drift & Sikkerhed", "href": "pages/drift-sikkerhed.html" },
-      { "label": "Om os", "href": "pages/om-os.html" }
+      {
+        "label": "Cases",
+        "href": "pages/cases.html"
+      },
+      {
+        "label": "Drift & Sikkerhed",
+        "href": "pages/drift-sikkerhed.html"
+      },
+      {
+        "label": "Om os",
+        "href": "pages/om-os.html"
+      }
     ],
-    "cta": { "label": "Book en samtale", "href": "pages/kontakt.html" }
+    "cta": {
+      "label": "Book en samtale",
+      "href": "pages/kontakt.html"
+    }
   },
-
   "footer": {
     "description": "Vi udvikler apps, hjemmesider og AI-drevne løsninger, der optimerer den europæiske B2B- og foreningsdrift.",
     "columns": [
       {
         "title": "Produkter",
         "links": [
-          { "label": "SafetyScan", "href": "pages/produkt.html?id=safetyscan" },
-          { "label": "FreshScan", "href": "pages/produkt.html?id=freshscan" },
-          { "label": "CleanTask", "href": "pages/produkt.html?id=cleantask" },
-          { "label": "ReolScan", "href": "pages/produkt.html?id=reolscan" }
+          {
+            "label": "SafetyScan",
+            "href": "pages/produkt.html?id=safetyscan"
+          },
+          {
+            "label": "FreshScan",
+            "href": "pages/produkt.html?id=freshscan"
+          },
+          {
+            "label": "CleanTask",
+            "href": "pages/produkt.html?id=cleantask"
+          },
+          {
+            "label": "ReolScan",
+            "href": "pages/produkt.html?id=reolscan"
+          }
         ]
       },
       {
         "title": "Navigation",
         "links": [
-          { "label": "Løsninger", "href": "pages/losninger.html" },
-          { "label": "Cases", "href": "pages/cases.html" },
-          { "label": "Drift & Sikkerhed", "href": "pages/drift-sikkerhed.html" },
-          { "label": "Kontakt", "href": "pages/kontakt.html" }
+          {
+            "label": "Løsninger",
+            "href": "pages/losninger.html"
+          },
+          {
+            "label": "Cases",
+            "href": "pages/cases.html"
+          },
+          {
+            "label": "Drift & Sikkerhed",
+            "href": "pages/drift-sikkerhed.html"
+          },
+          {
+            "label": "Kontakt",
+            "href": "pages/kontakt.html"
+          }
         ]
       },
       {
         "title": "Retningslinjer",
         "links": [
-          { "label": "Privatlivspolitik", "href": "pages/privatliv.html" },
-          { "label": "Cookiepolitik", "href": "pages/cookies.html" },
-          { "label": "AI-Etik & Compliance", "href": "pages/compliance.html" }
+          {
+            "label": "Privatlivspolitik",
+            "href": "pages/privatliv.html"
+          },
+          {
+            "label": "Cookiepolitik",
+            "href": "pages/cookies.html"
+          },
+          {
+            "label": "AI-Etik & Compliance",
+            "href": "pages/compliance.html"
+          }
         ]
       }
     ],
     "copyright": "© 2026 Nordic Operations. Alle rettigheder forbeholdes. Udviklet med fokus på WCAG 2.1 & GDPR."
   },
-
   "contact": {
     "personName": "John Finmann",
     "personTitle": "Grundlægger & Direktør",
@@ -108,19 +177,41 @@
     "email": "hej@nordicoperations.dk",
     "linkedin": "#"
   },
-
   "_complianceNote": "Ikke i brug pt. Bevidst forsigtige formuleringer — se docs/v3-fundament-aendringsoversigt.md. Undgå at ændre til kategoriske claims som 'GDPR-sikret' eller 'NIS2-compliant', medmindre det er teknisk dokumenteret.",
   "compliance": [
-    { "icon": "shield", "label": "GDPR tænkes ind fra start" },
-    { "icon": "lock", "label": "Sikker adgangsstyring kan etableres" },
-    { "icon": "gear", "label": "Sikkerhed indtænkt i udviklingen" },
-    { "icon": "brain", "label": "Ansvarlig brug af AI" },
-    { "icon": "chart-down", "label": "Dataminimering som princip" },
-    { "icon": "refresh", "label": "Backup kan etableres pr. projekt" },
-    { "icon": "code", "label": "Sikker udviklingspraksis" },
-    { "icon": "rocket", "label": "Stabil drift" }
+    {
+      "icon": "shield",
+      "label": "GDPR tænkes ind fra start"
+    },
+    {
+      "icon": "lock",
+      "label": "Sikker adgangsstyring kan etableres"
+    },
+    {
+      "icon": "gear",
+      "label": "Sikkerhed indtænkt i udviklingen"
+    },
+    {
+      "icon": "brain",
+      "label": "Ansvarlig brug af AI"
+    },
+    {
+      "icon": "chart-down",
+      "label": "Dataminimering som princip"
+    },
+    {
+      "icon": "refresh",
+      "label": "Backup kan etableres pr. projekt"
+    },
+    {
+      "icon": "code",
+      "label": "Sikker udviklingspraksis"
+    },
+    {
+      "icon": "rocket",
+      "label": "Stabil drift"
+    }
   ],
-
   "categories": [
     {
       "id": "hjemmesider",

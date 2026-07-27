@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="da" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produkter | Admin | Nordic Operations</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">Nordic<span style="color:var(--accent);">Operations</span></div>
+      <ul class="admin-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="produkter.html" class="is-active">Produkter</a></li>
+        <li><a href="audit.html">Audit-log</a></li>
+        <li><a href="qr.html">QR-koder</a></li>
+        <li><a href="#" id="logout-link" style="color:var(--warning);">Log ud</a></li>
+      </ul>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 style="margin:0;font-size:var(--fs-2xl);">Produkter</h1>
+        <button class="btn btn-primary" id="new-product-btn">+ Nyt produkt</button>
+      </div>
+
+      <div class="admin-card" id="permission-notice" style="display:none;border-color:var(--warning);">
+        <p class="muted" style="margin:0;">Din rolle (Redaktør) har ikke adgang til at redigere produkter — kun tekster og nyheder. Kontakt en Admin eller Superadmin.</p>
+      </div>
+
+      <div class="admin-card">
+        <p class="muted" style="font-size:var(--fs-sm);margin:0;">
+          ⚠️ Ændringer her gemmes i denne browser (localStorage) og slår igennem på hele sitet med det samme.
+          De synkroniseres endnu ikke til andre enheder eller brugere — det kræver Supabase, som beskrevet i
+          <code>docs/supabase-migration-plan.md</code>. Brug "Nulstil ændringer" for at gå tilbage til grunddata.
+        </p>
+      </div>
+
+      <div id="product-form-wrap" style="display:none;" class="admin-card">
+        <h3 id="form-title">Nyt produkt</h3>
+        <form id="product-form">
+          <input type="hidden" id="f-original-id">
+          <div class="grid grid-2">
+            <div class="form-field"><label>ID (unik, ingen mellemrum)</label><input id="f-id" required></div>
+            <div class="form-field"><label>Navn</label><input id="f-name" required></div>
+            <div class="form-field"><label>Ikon (emoji)</label><input id="f-icon"></div>
+            <div class="form-field"><label>Kategori</label><input id="f-category"></div>
+            <div class="form-field"><label>Status</label>
+              <select id="f-status">
+                <option value="live">Live</option>
+                <option value="pilot">Pilot</option>
+                <option value="development">Under udvikling</option>
+                <option value="upcoming">Kommer snart</option>
+              </select>
+            </div>
+            <div class="form-field"><label>Pris (fx "2.500 kr./md.")</label><input id="f-price"></div>
+          </div>
+          <div class="form-field"><label>Tagline (kort)</label><input id="f-tagline"></div>
+          <div class="form-field"><label>Problem</label><textarea id="f-problem" rows="2"></textarea></div>
+          <div class="form-field"><label>Løsning</label><textarea id="f-solution" rows="2"></textarea></div>
+          <div class="form-field"><label>Målgruppe</label><textarea id="f-audience" rows="2"></textarea></div>
+          <div class="form-field"><label>Gevinster (kommasepareret)</label><input id="f-benefits"></div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Gem</button>
+            <button type="button" class="btn btn-secondary" id="cancel-form-btn">Annullér</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <h3 style="margin:0;">Alle produkter</h3>
+          <button class="btn btn-secondary" id="reset-overlay-btn" style="font-size:var(--fs-xs);padding:0.4rem 0.8rem;">Nulstil ændringer</button>
+        </div>
+        <div id="admin-product-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../api/supabase.config.js"></script>
+  <script src="../api/data-source.js"></script>
+  <script src="../js/local-cms.js"></script>
+  <script src="../js/audit.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../components/notifications.js"></script>
+  <script>
+    NordicAuth.guard(document.documentElement.dataset.root);
+    var canEdit = NordicAuth.hasPermission('manage_products');
+    if (!canEdit) {
+      document.getElementById('permission-notice').style.display = 'block';
+      document.getElementById('new-product-btn').style.display = 'none';
+    }
+
+    var esc = NordicPlatform.escapeHTML;
+    var formWrap = document.getElementById('product-form-wrap');
+
+    function renderTable() {
+      window.NordicPlatform.getProducts().then(function (products) {
+        var rows = products.map(function (p) {
+          var actions = canEdit
+            ? '<a href="#" class="edit-link muted" data-id="' + esc(p.id) + '">Redigér</a> · ' +
+              '<a href="#" class="delete-link muted" data-id="' + esc(p.id) + '" style="color:var(--warning);">Slet</a>'
+            : '<span class="muted">—</span>';
+          return '<tr>' +
+            '<td>' + esc(p.icon || '') + ' ' + esc(p.name) + '</td>' +
+            '<td>' + esc(p.category || '') + '</td>' +
+            '<td>' + esc(p.statusLabel || p.status || '') + '</td>' +
+            '<td>' + actions + '</td>' +
+          '</tr>';
+        }).join('');
+
+        document.getElementById('admin-product-table').innerHTML =
+          '<table class="admin-table"><thead><tr><th>Produkt</th><th>Kategori</th><th>Status</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+        if (canEdit) {
+          document.querySelectorAll('.edit-link').forEach(function (a) {
+            a.addEventListener('click', function (e) { e.preventDefault(); openForm(products.find(function (p) { return p.id === a.dataset.id; })); });
+          });
+          document.querySelectorAll('.delete-link').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+              e.preventDefault();
+              if (!confirm('Slet dette produkt? Det kan fortrydes med "Nulstil ændringer".')) return;
+              NordicLocalCMS.remove('products', a.dataset.id);
+              NordicAudit.log('delete', 'products', a.dataset.id);
+              NordicNotify.show('Produkt slettet', 'success');
+              renderTable();
+            });
+          });
+        }
+      });
+    }
+
+    function openForm(product) {
+      document.getElementById('form-title').textContent = product ? 'Redigér produkt' : 'Nyt produkt';
+      document.getElementById('f-original-id').value = product ? product.id : '';
+      document.getElementById('f-id').value = product ? product.id : '';
+      document.getElementById('f-id').disabled = !!product;
+      document.getElementById('f-name').value = product ? product.name : '';
+      document.getElementById('f-icon').value = product ? (product.icon || '') : '';
+      document.getElementById('f-category').value = product ? (product.category || '') : '';
+      document.getElementById('f-status').value = product ? (product.status || 'live') : 'live';
+      document.getElementById('f-price').value = product && product.pricing ? (product.pricing.priceFrom || '') : '';
+      document.getElementById('f-tagline').value = product ? (product.tagline || '') : '';
+      document.getElementById('f-problem').value = product ? (product.problem || '') : '';
+      document.getElementById('f-solution').value = product ? (product.solution || '') : '';
+      document.getElementById('f-audience').value = product ? (product.audience || '') : '';
+      document.getElementById('f-benefits').value = product && product.benefits ? product.benefits.join(', ') : '';
+      formWrap.style.display = 'block';
+      formWrap.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('new-product-btn').addEventListener('click', function () { openForm(null); });
+    document.getElementById('cancel-form-btn').addEventListener('click', function () { formWrap.style.display = 'none'; });
+
+    document.getElementById('product-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var id = document.getElementById('f-id').value.trim();
+      if (!id) return;
+      var isNew = !document.getElementById('f-original-id').value;
+      var statusMap = { live: 'Aktiv løsning', pilot: 'Pilotklar', development: 'Under udvikling', upcoming: 'Kommer snart' };
+      var status = document.getElementById('f-status').value;
+
+      var fields = {
+        name: document.getElementById('f-name').value,
+        icon: document.getElementById('f-icon').value,
+        category: document.getElementById('f-category').value,
+        status: status,
+        statusLabel: statusMap[status] || status,
+        pricing: { model: 'kontakt', priceLabel: 'Kontakt for pris', priceFrom: document.getElementById('f-price').value || null, billingNote: '' },
+        tagline: document.getElementById('f-tagline').value,
+        problem: document.getElementById('f-problem').value,
+        solution: document.getElementById('f-solution').value,
+        audience: document.getElementById('f-audience').value,
+        benefits: document.getElementById('f-benefits').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+        contactCta: 'Hør nærmere om ' + document.getElementById('f-name').value
+      };
+
+      NordicLocalCMS.upsert('products', id, fields);
+      NordicAudit.log(isNew ? 'create' : 'update', 'products', id);
+      NordicNotify.show('Produkt gemt', 'success');
+      formWrap.style.display = 'none';
+      renderTable();
+    });
+
+    document.getElementById('reset-overlay-btn').addEventListener('click', function () {
+      if (!confirm('Nulstil alle lokale ændringer til produkter? Dette kan ikke fortrydes.')) return;
+      NordicLocalCMS.clearOverlay('products');
+      NordicAudit.log('delete', 'products', 'ALL_OVERLAY', 'Nulstillet af bruger');
+      NordicNotify.show('Ændringer nulstillet', 'info');
+      renderTable();
+    });
+
+    NordicPlatform.init(function () { renderTable(); });
+
+    document.getElementById('logout-link').addEventListener('click', function (e) {
+      e.preventDefault();
+      NordicAuth.logout();
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

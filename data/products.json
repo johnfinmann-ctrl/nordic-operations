@@ -1,6 +1,39 @@
 {
   "products": [
     {
+      "id": "corporate-screening",
+      "icon": "🔍",
+      "name": "Corporate Screening",
+      "category": "Drift & Sikkerhed",
+      "tagline": "Uvildige eftersyn af drift, sikkerhed og arbejdsmiljø.",
+      "pricing": {
+        "model": "kontakt",
+        "priceLabel": "Kontakt for pris",
+        "priceFrom": null,
+        "billingNote": ""
+      },
+      "status": "live",
+      "statusLabel": "Aktiv løsning",
+      "featured": false,
+      "problem": "Mange virksomheder mangler et uvildigt blik på egen drift — det er svært at se sine egne blinde vinkler indefra.",
+      "consequence": "Det betyder driftsforhold og arbejdsmiljøproblemer, der først opdages, når noget går galt.",
+      "solution": "Jeg har lavet inspektioner og screeninger i mange år. Corporate Screening tilbyder driftsinspektioner, reoleftersyn, tilfredshedsundersøgelser og kurser målrettet SMV'er.",
+      "benefits": [
+        "Uvildigt blik udefra",
+        "Konkret handlingsplan",
+        "Dokumentation klar til brug"
+      ],
+      "features": [
+        "Driftsinspektioner",
+        "Reol- og lagereftersyn",
+        "Tilfredshedsundersøgelser",
+        "Kurser for SMV'er"
+      ],
+      "audience": "Velegnet til produktionsvirksomheder, lager- og logistikcentre samt andre SMV'er, der ønsker et uvildigt eftersyn.",
+      "screenshots": [],
+      "contactCta": "Hør nærmere om Corporate Screening"
+    },
+    {
       "id": "safetyscan",
       "icon": "🛡️",
       "name": "SafetyScan",
@@ -26,7 +59,13 @@
       ],
       "audience": "Velegnet til produktionsvirksomheder, lager- og logistikcentre, byggepladser og andre arbejdspladser med krav om dokumenteret sikkerhedsarbejde.",
       "screenshots": [],
-      "contactCta": "Book en demo af SafetyScan"
+      "contactCta": "Book en demo af SafetyScan",
+      "consequence": "Det betyder forsinket handling på farlige forhold, og ingen dokumentation, når arbejdstilsynet spørger.",
+      "benefits": [
+        "Færre ulykker",
+        "Mindre papirarbejde",
+        "Dokumentation klar til enhver tid"
+      ]
     },
     {
       "id": "freshscan",
@@ -54,7 +93,13 @@
       ],
       "audience": "Velegnet til bagerier, dagligvarebutikker og andre fødevarevirksomheder med kort holdbarhed på varerne.",
       "screenshots": [],
-      "contactCta": "Book en demo af FreshScan"
+      "contactCta": "Book en demo af FreshScan",
+      "consequence": "Det betyder madspild på den ene side og tomme hylder på den anden.",
+      "benefits": [
+        "Mindre madspild",
+        "Færre akutte bestillinger",
+        "Bedre overblik hver morgen"
+      ]
     },
     {
       "id": "layoutscan",
@@ -81,7 +126,13 @@
       ],
       "audience": "Velegnet til lager-, terminal- og produktionsvirksomheder, der vil udnytte pladsen bedre.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om LayoutScan"
+      "contactCta": "Hør nærmere om LayoutScan",
+      "consequence": "Det betyder spildplads og ineffektive arbejdsgange, som ingen får øje på, før det er for sent at rette billigt.",
+      "benefits": [
+        "Bedre pladsudnyttelse",
+        "Færre dyre fejlflytninger",
+        "Overblik før forandring"
+      ]
     },
     {
       "id": "reolscan",
@@ -109,7 +160,13 @@
       ],
       "audience": "Velegnet til lager- og logistikvirksomheder, reolleverandører, forsikringsselskaber og inspektionsfirmaer.",
       "screenshots": [],
-      "contactCta": "Book en pilottest af ReolScan"
+      "contactCta": "Book en pilottest af ReolScan",
+      "consequence": "Det betyder manglende dokumentation ved skader, og ansvar, der er svært at placere bagefter.",
+      "benefits": [
+        "Ingen papirrod",
+        "Dokumenterede eftersyn",
+        "Hurtigere opfølgning på skader"
+      ]
     },
     {
       "id": "inventoryscan",
@@ -136,7 +193,13 @@
       ],
       "audience": "Velegnet til virksomheder med fysisk varelager, der vil undgå ubehagelige overraskelser ved næste optælling.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om InventoryScan"
+      "contactCta": "Hør nærmere om InventoryScan",
+      "consequence": "Det betyder ubehagelige overraskelser, når varen enten mangler eller ligger unødigt meget af den på lager.",
+      "benefits": [
+        "Færre fejl i beholdningen",
+        "Automatiske alarmer",
+        "Bedre likviditet"
+      ]
     },
     {
       "id": "cleantask",
@@ -163,7 +226,13 @@
       ],
       "audience": "Velegnet til rengøringsfirmaer, facility management, produktionsvirksomheder og offentlige institutioner.",
       "screenshots": [],
-      "contactCta": "Book en demo af CleanTask"
+      "contactCta": "Book en demo af CleanTask",
+      "consequence": "Det betyder, at I ikke kan bevise, at standarder er overholdt, hvis nogen spørger.",
+      "benefits": [
+        "Dokumenteret kvalitet",
+        "Mindre administration",
+        "Tydeligt ansvar pr. opgave"
+      ]
     },
     {
       "id": "notescan",
@@ -190,7 +259,13 @@
       ],
       "audience": "Velegnet til virksomheder med meget papirbaseret dokumentation i den daglige drift.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om NoteScan"
+      "contactCta": "Hør nærmere om NoteScan",
+      "consequence": "Det betyder tabt information og opgaver, der falder mellem to stole.",
+      "benefits": [
+        "Intet papir forsvinder",
+        "Automatisk arkivering",
+        "Hurtigere at genfinde"
+      ]
     },
     {
       "id": "surveyscan",
@@ -217,7 +292,13 @@
       ],
       "audience": "Velegnet til organisationer der løbende måler tilfredshed hos kunder, medlemmer eller medarbejdere.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om SurveyScan"
+      "contactCta": "Hør nærmere om SurveyScan",
+      "consequence": "Det betyder beslutninger taget på fornemmelser i stedet for faktiske tilbagemeldinger.",
+      "benefits": [
+        "Løbende indsigt",
+        "Nemmere at handle på",
+        "Ingen tunge eksterne værktøjer"
+      ]
     },
     {
       "id": "quick-roi",
@@ -244,7 +325,13 @@
       ],
       "audience": "Velegnet til ledere og indkøbere, der har brug for et præsentabelt beslutningsgrundlag.",
       "screenshots": [],
-      "contactCta": "Prøv Quick ROI"
+      "contactCta": "Prøv Quick ROI",
+      "consequence": "Det betyder, at en god idé kan blive skudt ned, fordi ingen kunne sætte tal på gevinsten hurtigt nok.",
+      "benefits": [
+        "Klart tal på minutter",
+        "Nemt at dele videre",
+        "Bedre beslutningsgrundlag"
+      ]
     },
     {
       "id": "business-case-engine",
@@ -271,7 +358,13 @@
       ],
       "audience": "Velegnet til direktioner og bestyrelser, der skal træffe større digitaliseringsbeslutninger på et solidt grundlag.",
       "screenshots": [],
-      "contactCta": "Book en gennemgang af Business Case Engine"
+      "contactCta": "Book en gennemgang af Business Case Engine",
+      "consequence": "Det betyder en beslutning truffet på et svagere grundlag, end investeringen fortjener.",
+      "benefits": [
+        "Flere scenarier på én gang",
+        "Solidt beslutningsgrundlag",
+        "Klar økonomisk model"
+      ]
     },
     {
       "id": "leadradar",
@@ -298,7 +391,13 @@
       ],
       "audience": "Velegnet til mindre salgsteams uden et tungt CRM-system.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om LeadRadar"
+      "contactCta": "Hør nærmere om LeadRadar",
+      "consequence": "Det betyder tabt omsætning, fordi ingen fangede opfølgningen i tide.",
+      "benefits": [
+        "Ingen glemte kundeemner",
+        "Klart overblik",
+        "Nemmere prioritering"
+      ]
     },
     {
       "id": "smartpack-ai",
@@ -324,7 +423,13 @@
       ],
       "audience": "Velegnet til logistik- og e-handelsvirksomheder med høj forsendelsesvolumen.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om SmartPack AI"
+      "contactCta": "Hør nærmere om SmartPack AI",
+      "consequence": "Det betyder unødvendige fragtomkostninger måned efter måned.",
+      "benefits": [
+        "Mindre spildplads",
+        "Lavere fragtregning",
+        "Hurtigere pakkebeslutninger"
+      ]
     },
     {
       "id": "politik-app",
@@ -351,7 +456,13 @@
       ],
       "audience": "Velegnet til lokale politiske foreninger, der forbereder kommunal- og regionsvalg.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om Politik App"
+      "contactCta": "Hør nærmere om Politik App",
+      "consequence": "Det betyder spildt tid op til et valg, hvor hver time tæller.",
+      "benefits": [
+        "Samlet kommunikation",
+        "Nemmere kampagnestyring",
+        "Mindre kaos i mails og mapper"
+      ]
     },
     {
       "id": "golf-apps",
@@ -378,7 +489,13 @@
       ],
       "audience": "Velegnet til golfklubber, der ønsker en moderne medlemsoplevelse uden en dyr standardløsning.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om Golf Apps"
+      "contactCta": "Hør nærmere om Golf Apps",
+      "consequence": "Det betyder et rodet førstemøde med klubben, som nye medlemmer husker.",
+      "benefits": [
+        "Bedre onboarding",
+        "Mere overskuelig baneinfo",
+        "Én samlet digital indgang"
+      ]
     },
     {
       "id": "foreningsloesninger",
@@ -405,7 +522,13 @@
       ],
       "audience": "Velegnet til idræts-, vel- og interesseforeninger, der vil bruge mindre tid på administration.",
       "screenshots": [],
-      "contactCta": "Hør nærmere om Foreningsløsninger"
+      "contactCta": "Hør nærmere om Foreningsløsninger",
+      "consequence": "Det betyder frivillige, der brænder ud på administration i stedet for det, foreningen faktisk handler om.",
+      "benefits": [
+        "Mindre administration",
+        "Bedre overblik for bestyrelsen",
+        "Nemmere hverdag for frivillige"
+      ]
     }
   ]
 }

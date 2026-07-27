@@ -28,8 +28,8 @@
         <div class="grid grid-3">
           <div class="card">
             <h3>📦 Logistik & drift</h3>
-            <p>Praktisk rådgivning og løsninger til den daglige lager- og logistikdrift.</p>
-            <a class="btn btn-secondary" href="https://driftogsikkerhed.dk" target="_blank" rel="noopener">Besøg portal →</a>
+            <p>Praktisk rådgivning og uvildige eftersyn af den daglige lager- og logistikdrift.</p>
+            <a class="btn btn-secondary" href="produkt.html?id=corporate-screening">Se Corporate Screening →</a>
           </div>
           <div class="card">
             <h3>🧮 Beregnere</h3>
@@ -60,6 +60,16 @@
       </div>
     </section>
 
+    <section style="padding-top:0;">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Fra biblioteket</div>
+          <h2 style="margin-bottom:0;">Guides, artikler og beregnere</h2>
+        </div>
+        <div class="grid grid-3" id="document-grid"></div>
+      </div>
+    </section>
+
     <section class="text-center">
       <div class="container">
         <h2 style="margin-bottom:0.5rem;">Har I en konkret opgave?</h2>
@@ -72,10 +82,28 @@
 
   <script src="../api/supabase.config.js"></script>
   <script src="../api/data-source.js"></script>
+  <script src="../js/local-cms.js"></script>
   <script src="../js/app.js"></script>
   <script src="../js/nav.js"></script>
   <script src="../js/footer.js"></script>
   <script src="../components/install-prompt.js"></script>
-  <script>NordicPlatform.init();</script>
+  <script>
+    NordicPlatform.init(function () {
+      window.NordicPlatform.getDocuments().then(function (docs) {
+        var esc = NordicPlatform.escapeHTML;
+        var typeIcon = { guide: '📘', artikel: '📰', beregner: '🧮', download: '⬇️' };
+        document.getElementById('document-grid').innerHTML = docs.map(function (d) {
+          var isExternal = /^https?:\/\//.test(d.url);
+          var href = isExternal ? d.url : NordicPlatform.ROOT + d.url.replace(/^\//, '');
+          var attrs = isExternal ? ' target="_blank" rel="noopener"' : '';
+          return '<a class="card" href="' + href + '"' + attrs + '>' +
+            '<div class="icon">' + (typeIcon[d.type] || '📄') + '</div>' +
+            '<h3>' + esc(d.title) + '</h3>' +
+            '<p style="margin:0;">' + esc(d.summary) + '</p>' +
+          '</a>';
+        }).join('');
+      });
+    });
+  </script>
 </body>
 </html>

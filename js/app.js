@@ -15,6 +15,7 @@ window.NordicPlatform = (function () {
   let productsPromise = null;
   let casesPromise = null;
   let newsPromise = null;
+  let documentsPromise = null;
 
   // Al datahentning går via api/data-source.js (adapterlaget). app.js
   // aner ikke om data kommer fra JSON-filer eller Supabase — det er
@@ -34,6 +35,10 @@ window.NordicPlatform = (function () {
   function getNews() {
     if (!newsPromise) newsPromise = window.NordicDataSource.getNews(ROOT);
     return newsPromise;
+  }
+  function getDocuments() {
+    if (!documentsPromise) documentsPromise = window.NordicDataSource.getDocuments(ROOT);
+    return documentsPromise;
   }
 
   function setMeta(attr, key, content) {
@@ -138,5 +143,5 @@ window.NordicPlatform = (function () {
     });
   }
 
-  return { ROOT, getConfig, getProducts, getCases, getNews, escapeHTML, init };
+  return { ROOT, getConfig, getProducts, getCases, getNews, getDocuments, escapeHTML, init };
 })();

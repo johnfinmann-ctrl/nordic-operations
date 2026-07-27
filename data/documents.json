@@ -1,0 +1,53 @@
+{
+  "documents": [
+    {
+      "id": "guide-lagerindretning",
+      "type": "guide",
+      "title": "Guide: Lagerindretning",
+      "summary": "Praktisk gennemgang af principper for effektiv lagerindretning.",
+      "url": "https://driftogsikkerhed.dk"
+    },
+    {
+      "id": "guide-batterier-gaffeltrucks",
+      "type": "guide",
+      "title": "Guide: Batterier til gaffeltrucks",
+      "summary": "Hvad der er værd at vide om drift og vedligehold af trucks batterier.",
+      "url": "https://driftogsikkerhed.dk"
+    },
+    {
+      "id": "guide-truckrum-opladning",
+      "type": "guide",
+      "title": "Guide: Truckrum & opladning",
+      "summary": "Sikkerhed og indretning af opladningsområder til trucks.",
+      "url": "https://driftogsikkerhed.dk"
+    },
+    {
+      "id": "guide-reoler",
+      "type": "guide",
+      "title": "Guide: Reoler",
+      "summary": "Praktisk viden om reolsikkerhed og løbende eftersyn.",
+      "url": "https://driftogsikkerhed.dk"
+    },
+    {
+      "id": "artikel-arbejdsmiljoe-lager",
+      "type": "artikel",
+      "title": "Arbejdsmiljø på lageret — hvor starter man?",
+      "summary": "Praktisk artikel om at komme i gang med systematisk arbejdsmiljøarbejde.",
+      "url": "https://driftogsikkerhed.dk"
+    },
+    {
+      "id": "beregner-quick-roi",
+      "type": "beregner",
+      "title": "Quick ROI-beregner",
+      "summary": "Se den forventede gevinst ved en digitalisering på få minutter.",
+      "url": "/pages/produkt.html?id=quick-roi"
+    },
+    {
+      "id": "beregner-business-case",
+      "type": "beregner",
+      "title": "Business Case Engine",
+      "summary": "Simulér flere scenarier og se den fulde økonomiske model.",
+      "url": "/pages/produkt.html?id=business-case-engine"
+    }
+  ]
+}
