@@ -1,0 +1,144 @@
+/* ==========================================================================
+   AI ASSISTANT MODULE V1.0 — css/nordic-ai.css
+   Bruger platformens CSS-variabler (farver/fonte). Overstyr pr. kunde med
+   --nai-c1 / --nai-c2 (sættes fra data/nordic-ai.json → assistant.colors).
+   ========================================================================== */
+#nai-root {
+  --nai-c1: var(--accent, #3b82f6);
+  --nai-c2: var(--success, #22c55e);
+  --nai-bottom: 16px;
+  position: fixed;
+  z-index: 250;
+  bottom: calc(var(--nai-bottom) + env(safe-area-inset-bottom, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  font-family: var(--font-body, system-ui, sans-serif);
+  pointer-events: none; /* kun selve knappen/panelet fanger klik: blokerer aldrig siden */
+}
+#nai-root[data-nai-side="left"] { right: auto; left: calc(16px + env(safe-area-inset-left, 0px)); }
+#nai-root > * { pointer-events: auto; }
+html.nai-on .site-footer { padding-bottom: calc(var(--space-3, 1.5rem) + var(--nai-reserved, 72px)); }
+
+/* ---- Orb ---- */
+.nai-orb {
+  position: relative; display: inline-block; flex: none;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0, rgba(255,255,255,0.0) 28%),
+              radial-gradient(circle at 50% 50%, var(--nai-c1), var(--nai-c2) 140%);
+  box-shadow: inset 0 -6px 12px rgba(0,0,0,0.25), 0 0 18px color-mix(in srgb, var(--nai-c1) 55%, transparent);
+  overflow: hidden;
+}
+.nai-orb::before {
+  content: ''; position: absolute; inset: -30%;
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(255,255,255,0.55) 70%, transparent 85%);
+  mix-blend-mode: soft-light; border-radius: 50%;
+}
+.nai-orb-sm { width: 30px; height: 30px; }
+@media (prefers-reduced-motion: no-preference) {
+  #nai-root:not(.nai-static) .nai-orb::before { animation: nai-spin 9s linear infinite; }
+  #nai-root:not(.nai-static) .nai-launcher:not([aria-expanded="true"]) .nai-orb { animation: nai-breathe 4.5s ease-in-out infinite; }
+  #nai-root:not(.nai-static) .nai-launcher::after { animation: nai-pulse 4.5s ease-out infinite; }
+  .nai-panel:not([hidden]) { animation: nai-in 220ms ease both; }
+}
+@keyframes nai-spin { to { transform: rotate(360deg); } }
+@keyframes nai-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes nai-pulse { 0% { opacity: 0.45; transform: scale(1); } 70%,100% { opacity: 0; transform: scale(1.28); } }
+@keyframes nai-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---- Launcher ---- */
+.nai-launcher {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 56px; padding: 8px 18px 8px 8px; border-radius: 999px;
+  background: rgba(11,18,32,0.92); color: var(--text, #e5e7eb);
+  border: 1px solid color-mix(in srgb, var(--nai-c1) 45%, var(--border, #1e293b));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4); cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: inherit; text-align: left; float: right;
+}
+.nai-launcher::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  border: 1px solid var(--nai-c1); opacity: 0;
+}
+.nai-launcher:hover { border-color: var(--nai-c1); }
+.nai-launcher:focus-visible, .nai-suggestion:focus-visible, .nai-close:focus-visible, .nai-send:focus-visible, .nai-input:focus-visible, .nai-link:focus-visible, .nai-card:focus-visible {
+  outline: 2px solid #fff; outline-offset: 2px;
+}
+.nai-launcher-text { display: flex; flex-direction: column; line-height: 1.2; }
+.nai-launcher-title { font-family: var(--font-display, inherit); font-weight: 700; font-size: 0.9375rem; }
+.nai-launcher-sub { font-size: 0.75rem; color: var(--text-muted, #94a3b8); }
+.nai-open .nai-launcher { display: none; }
+
+/* ---- Panel ---- */
+.nai-panel {
+  display: flex; flex-direction: column;
+  width: min(384px, calc(100vw - 32px)); height: min(580px, calc(100dvh - 32px - var(--nai-bottom, 16px)));
+  background: var(--bg-elevated, #0b1220); color: var(--text, #e5e7eb);
+  border: 1px solid var(--border, #1e293b); border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55); overflow: hidden;
+}
+.nai-panel[hidden] { display: none; }
+.nai-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 8px 16px; }
+.nai-logo { border-radius: 8px; }
+.nai-head-text { flex: 1; min-width: 0; }
+.nai-name { font-family: var(--font-display, inherit); font-weight: 800; font-size: 1.0625rem; }
+.nai-chip {
+  display: inline-block; margin-top: 2px; padding: 1px 8px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600;
+  border: 1px solid var(--border, #1e293b); color: var(--text-muted, #94a3b8);
+}
+.nai-close {
+  width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent;
+  color: var(--text-muted, #94a3b8); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.nai-close:hover { color: var(--text, #e5e7eb); background: rgba(255,255,255,0.06); }
+.nai-note { margin: 0; padding: 0 16px 10px; font-size: 0.8125rem; color: var(--text-muted, #94a3b8); border-bottom: 1px solid var(--border-soft, #16202f); }
+.nai-body { flex: 1; overflow-y: auto; padding: 14px 16px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.nai-welcome-title { font-family: var(--font-display, inherit); font-size: 1.125rem; margin: 0 0 6px; }
+.nai-welcome-text { margin: 0 0 12px; font-size: 0.9375rem; color: var(--text-muted, #94a3b8); }
+.nai-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nai-suggestion {
+  min-height: 40px; padding: 8px 12px; border-radius: 14px; text-align: left; cursor: pointer;
+  background: var(--bg-card, #0f172a); color: var(--text, #e5e7eb);
+  border: 1px solid var(--border, #1e293b); font: inherit; font-size: 0.875rem;
+}
+.nai-suggestion:hover { border-color: var(--nai-c1); }
+.nai-msg { margin: 0 0 12px; max-width: 94%; font-size: 0.9375rem; line-height: 1.5; }
+.nai-msg p { margin: 0 0 8px; }
+.nai-user { margin-left: auto; background: color-mix(in srgb, var(--nai-c1) 28%, var(--bg-card, #0f172a)); border-radius: 16px 16px 4px 16px; padding: 8px 12px; width: fit-content; }
+.nai-user p { margin: 0; }
+.nai-bot { background: var(--bg-card, #0f172a); border: 1px solid var(--border-soft, #16202f); border-radius: 16px 16px 16px 4px; padding: 10px 12px; }
+.nai-notice { font-size: 0.8125rem; color: var(--warning, #f59e0b); }
+.nai-card {
+  display: block; margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: inherit;
+  border: 1px solid var(--border, #1e293b); background: var(--bg-elevated, #0b1220);
+}
+.nai-card:hover { border-color: var(--nai-c1); }
+.nai-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.nai-card-name { font-weight: 700; }
+.nai-status { font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border, #1e293b); white-space: nowrap; }
+.nai-status-live { color: #4ade80; border-color: rgba(34,197,94,0.5); }
+.nai-status-pilot { color: #fbbf24; border-color: rgba(245,158,11,0.5); }
+.nai-status-development { color: var(--text-muted, #94a3b8); }
+.nai-card-tag, .nai-card-note { display: block; margin-top: 4px; font-size: 0.875rem; color: var(--text-muted, #94a3b8); }
+.nai-card-cta { display: block; margin-top: 6px; font-size: 0.875rem; font-weight: 600; color: #93c5fd; }
+.nai-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nai-link { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; text-decoration: none; color: #fff; background: var(--accent-soft, #1d4ed8); }
+.nai-link:hover { background: var(--accent, #3b82f6); }
+.nai-form { display: flex; gap: 8px; padding: 10px 12px 4px; border-top: 1px solid var(--border-soft, #16202f); }
+.nai-input { flex: 1; min-width: 0; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border, #1e293b); background: var(--bg-card, #0f172a); color: var(--text, #e5e7eb); font: inherit; font-size: 1rem; /* 16px: forhindrer iOS-zoom */ }
+.nai-send { min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; cursor: pointer; font: inherit; font-weight: 700; color: #fff; background: var(--accent-soft, #1d4ed8); }
+.nai-send:hover { background: var(--accent, #3b82f6); }
+.nai-privacy { margin: 0; padding: 4px 16px 12px; font-size: 0.75rem; color: var(--text-muted, #94a3b8); }
+.nai-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Mobil: bundark, hele bredden ---- */
+@media (max-width: 520px) {
+  #nai-root { right: 12px; }
+  #nai-root[data-nai-side="left"] { left: 12px; }
+  .nai-launcher-sub { display: none; }
+  .nai-launcher { padding-right: 14px; }
+  .nai-open { left: 0; right: 0; bottom: 0; }
+  .nai-open .nai-panel { width: 100vw; height: min(86dvh, 640px); border-radius: 20px 20px 0 0; border-bottom: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media (forced-colors: active) {
+  .nai-launcher, .nai-panel, .nai-card { border: 1px solid CanvasText; }
+}

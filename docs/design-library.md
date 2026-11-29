@@ -196,6 +196,15 @@ eksisterende produktion, kun dokumenteret og demonstreret, for ikke at
 
 ---
 
+## Modul 7 — AI Assistant Module V1.0
+
+Selvstændigt modul (flydende assistent-knap + chatpanel). Har sin egen
+dokumentation: `docs/nordic-ai-modul.md`. Konfigureres udelukkende via
+`data/nordic-ai.json` (navn, logo, farver, tekster, FAQ, kontaktlinks,
+grænser, backend) og produktregisteret.
+
+---
+
 ## Genbrug i et nyt kundeprojekt
 
 1. Kopiér `css/design-library.css` og `js/design-library.js` uændret.

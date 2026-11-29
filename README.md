@@ -119,3 +119,8 @@ filen). Den forhindrer ikke direkte adgang til `/admin/`-siderne for en
 teknisk bruger. Den findes for at etablere UI-mønsteret. Skal ALDRIG
 bruges til sider med rigtige medlems- eller betalingsdata uden en reel
 backend bagved — se `pages/medlemsloesning.html` for kravene til det.
+
+
+## Nordic AI (AI Assistant Module V1.0)
+
+Synlig assistent på alle offentlige sider. I dag en **FAQ-assistent** (lokal, ikke aktiv AI); rigtig AI kan tilsluttes via server-proxy, når du har godkendt udbyder. Se `docs/nordic-ai-modul.md`, `docs/v4.1-nordic-ai-rapport.md` og `server/nordic-ai-proxy/`.

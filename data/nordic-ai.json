@@ -1,0 +1,435 @@
+{
+  "_note": "AI Assistant Module V1.0 — ALL konfiguration til Nordic AI ligger her (navn, farver, tekster, vidensgrundlag, grænser, backend-tilkobling). Intet er hardcodet i components/nordic-ai.js. Til en anden virksomhed/forening: kopiér filen og ret felterne. Produktviden hentes automatisk fra data/products.json (produktregisteret) — den gentages ikke her.",
+  "version": "1.0",
+  "assistant": {
+    "name": "Nordic AI",
+    "launcherTitle": "Spørg Nordic AI",
+    "launcherSubtitle": "din digitale rådgiver",
+    "message": "Spørg Nordic AI – din digitale rådgiver.",
+    "logo": "",
+    "colors": {
+      "primary": "",
+      "secondary": ""
+    },
+    "animated": true
+  },
+  "placement": {
+    "side": "right",
+    "offsetPx": 16,
+    "extraBottomSelectors": [
+      "[data-bottom-nav]",
+      ".bottom-nav",
+      "#install-banner"
+    ]
+  },
+  "welcome": {
+    "title": "Hvordan kan vi hjælpe din virksomhed?",
+    "text": "Fortæl os om dine udfordringer, og få inspiration til digitale løsninger, der kan gøre din hverdag enklere."
+  },
+  "suggestions": [
+    "Hvad kan I tilbyde min virksomhed?",
+    "Kan I digitalisere vores eftersyn?",
+    "Kan I hjælpe med lager og logistik?",
+    "Hvad koster en hjemmeside og app?",
+    "Hvordan kan AI hjælpe vores virksomhed?",
+    "Kan vi selv overtage løsningen?",
+    "Kan I udvikle en medlemsløsning?",
+    "Hvad er Corporate Screening?"
+  ],
+  "mode": {
+    "faqLabel": "FAQ-assistent",
+    "faqNote": "Svar fra Nordic Operations' vidensbase. Ikke aktiv AI.",
+    "aiLabel": "AI-assistent",
+    "aiNote": "AI-genererede svar kan indeholde fejl. Tjek altid hos os.",
+    "fallbackNotice": "AI-tjenesten er ikke tilgængelig lige nu. Her er et svar fra vidensbasen i stedet."
+  },
+  "backend": {
+    "_note": "Slået fra. Sæt enabled:true og endpoint til URL'en på jeres server-side proxy (se server/nordic-ai-proxy/README.md) for at aktivere en rigtig AI-model. API-nøgler må ALDRIG stå her — de ligger kun som secrets på serveren.",
+    "enabled": false,
+    "endpoint": "",
+    "timeoutMs": 12000
+  },
+  "limits": {
+    "maxQuestionChars": 300,
+    "minIntervalMs": 1500,
+    "maxQuestionsPerSession": 25
+  },
+  "texts": {
+    "inputLabel": "Skriv dit spørgsmål",
+    "inputPlaceholder": "Skriv dit spørgsmål her",
+    "send": "Send",
+    "open": "Åbn Nordic AI",
+    "close": "Luk Nordic AI",
+    "privacy": "Skriv ikke personoplysninger her. Samtalen gemmes ikke.",
+    "thinking": "Finder svar",
+    "tooFast": "Vent et øjeblik, før du stiller næste spørgsmål.",
+    "sessionLimit": "Du har stillet mange spørgsmål i denne session. Kontakt os direkte, så hjælper vi videre.",
+    "tooLong": "Spørgsmålet er for langt. Prøv at gøre det kortere.",
+    "notFound": "Det kan jeg ikke svare sikkert på ud fra vidensgrundlaget, og jeg vil ikke gætte. Kontakt os, så får du et svar fra et menneske.",
+    "contactLabel": "Kontakt os",
+    "contactHref": "pages/kontakt.html",
+    "productLink": "Se {name}",
+    "statusLabels": {
+      "live": "Aktiv løsning",
+      "pilot": "Pilotklar",
+      "development": "Under udvikling"
+    },
+    "statusNotes": {
+      "live": "Aktiv løsning.",
+      "pilot": "Pilotklar: kan afprøves i et pilotforløb, men er endnu ikke en færdig standardløsning.",
+      "development": "Under udvikling: endnu ikke en færdig løsning."
+    },
+    "priceNotStated": "Pris er ikke offentliggjort. Kontakt os for et tilbud.",
+    "statusSummary": "Vi har {total} løsninger i produktregisteret: {live} aktive, {pilot} pilotklare og {development} under udvikling.",
+    "noSavings": "Jeg kan ikke oplyse konkrete besparelser eller resultater og vil ikke gætte på dem. Hvad en løsning kan give jer, vurderes i dialog."
+  },
+  "faq": [
+    {
+      "id": "tilbud",
+      "question": "Hvad kan I tilbyde min virksomhed?",
+      "keywords": [
+        "tilbyde",
+        "tilbud",
+        "tilbyder",
+        "ydelser",
+        "hvad laver",
+        "hvad kan i",
+        "hjælpe min virksomhed"
+      ],
+      "answer": "Nordic Operations udvikler hjemmesider, apps og digitale værktøjer til virksomheder og foreninger, bygget på mange års praktisk erfaring fra lager, logistik, drift og ledelse. {{statusSummary}} Se dem alle i oversigten, eller fortæl om din udfordring, så peger jeg på de mest relevante.",
+      "links": [
+        {
+          "label": "Se alle løsninger",
+          "href": "pages/produkter.html"
+        }
+      ],
+      "weakKeywords": [
+        "løsninger",
+        "produkter",
+        "overblik"
+      ]
+    },
+    {
+      "id": "eftersyn",
+      "question": "Kan I digitalisere vores eftersyn?",
+      "keywords": [
+        "eftersyn",
+        "inspektion",
+        "inspektioner",
+        "tjekliste",
+        "runderinger",
+        "digitalisere eftersyn",
+        "papir",
+        "audit",
+        "dokumentation"
+      ],
+      "answer": "Ja, eftersyn og inspektioner er et kerneområde. Disse løsninger er relevante, hver med sin status:",
+      "productIds": [
+        "reolscan",
+        "safetyscan",
+        "cleantask",
+        "corporate-screening"
+      ]
+    },
+    {
+      "id": "lager",
+      "question": "Kan I hjælpe med lager og logistik?",
+      "keywords": [
+        "lager",
+        "logistik",
+        "reol",
+        "reoler",
+        "pallereol",
+        "lagerstyring",
+        "fragt",
+        "pakning",
+        "varetælling",
+        "beholdning"
+      ],
+      "answer": "Ja, lager og logistik er der, Nordic Operations kommer fra. Disse løsninger er relevante. Bemærk statusen på hver, da ikke alle er færdige:",
+      "productIds": [
+        "reolscan",
+        "layoutscan",
+        "inventoryscan",
+        "safetyscan",
+        "smartpack-ai",
+        "corporate-screening"
+      ]
+    },
+    {
+      "id": "pris",
+      "question": "Hvad koster en hjemmeside og app?",
+      "keywords": [
+        "koster",
+        "pris",
+        "priser",
+        "prisen",
+        "betale",
+        "tilbud på pris",
+        "budget",
+        "hvad koster",
+        "omkostning",
+        "abonnement"
+      ],
+      "answer": "Der er ikke offentliggjort faste priser, og jeg vil ikke gætte på beløb. Alle løsninger står som \"Kontakt for pris\", fordi prisen afhænger af behovet. Book en uforpligtende gennemgang, så får du et konkret svar.",
+      "links": [
+        {
+          "label": "Om hjemmesider",
+          "href": "pages/hjemmeside.html"
+        },
+        {
+          "label": "Om apps og PWA",
+          "href": "pages/scanapps.html"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "question": "Hvordan kan AI hjælpe vores virksomhed?",
+      "keywords": [
+        "ai",
+        "kunstig intelligens",
+        "automatisering",
+        "automatisere",
+        "automatisk",
+        "beslutningsværktøj",
+        "gevinst",
+        "roi",
+        "business case",
+        "regnestykke"
+      ],
+      "answer": "Under AI og beslutningsværktøjer finder du disse løsninger. Jeg kan ikke love konkrete besparelser; det afhænger af jeres situation og vurderes i dialog.",
+      "productIds": [
+        "quick-roi",
+        "business-case-engine",
+        "leadradar",
+        "smartpack-ai"
+      ],
+      "links": [
+        {
+          "label": "Om AI-agenter",
+          "href": "pages/ai-agent.html"
+        }
+      ]
+    },
+    {
+      "id": "ejerskab",
+      "question": "Kan vi selv overtage løsningen?",
+      "keywords": [
+        "overtage",
+        "ejerskab",
+        "eje",
+        "ejer",
+        "kildekode",
+        "licens",
+        "leverandørbinding",
+        "binding",
+        "selv drive",
+        "overdragelse"
+      ],
+      "answer": "Ejerskab er et centralt princip hos Nordic Operations: \"Din hjemmeside. Din app. Dit ejerskab.\" De konkrete vilkår for overdragelse, fx om kildekode, drift og licens, aftales pr. projekt. Dem kan jeg ikke love på forhånd her, så tag det op i en uforpligtende gennemgang.",
+      "links": [
+        {
+          "label": "Kontakt os",
+          "href": "pages/kontakt.html"
+        }
+      ]
+    },
+    {
+      "id": "medlem",
+      "question": "Kan I udvikle en medlemsløsning?",
+      "keywords": [
+        "medlem",
+        "medlemmer",
+        "medlemsløsning",
+        "forening",
+        "foreninger",
+        "klub",
+        "golfklub",
+        "bestyrelse",
+        "frivillige",
+        "medlemskartotek"
+      ],
+      "answer": "Ja. Til foreninger og klubber kan vi samle hjemmeside, medlemsoverblik og kommunikation. Disse løsninger er relevante:",
+      "productIds": [
+        "foreningsloesninger",
+        "golf-apps"
+      ],
+      "links": [
+        {
+          "label": "Om medlemsløsninger",
+          "href": "pages/medlemsloesning.html"
+        }
+      ]
+    },
+    {
+      "id": "hjemmeside-app",
+      "question": "Kan I lave en hjemmeside eller en app?",
+      "keywords": [
+        "hjemmeside",
+        "website",
+        "web",
+        "app",
+        "pwa",
+        "mobilapp",
+        "installere",
+        "progressiv"
+      ],
+      "answer": "Ja. Vi bygger hjemmesider, som du selv kan holde ved lige, og apps som PWA, altså en hjemmeside der kan installeres på telefonen som en app. Se mere under hjemmesider og apps.",
+      "links": [
+        {
+          "label": "Hjemmesider",
+          "href": "pages/hjemmeside.html"
+        },
+        {
+          "label": "Apps og PWA",
+          "href": "pages/scanapps.html"
+        }
+      ]
+    },
+    {
+      "id": "drift-sikkerhed",
+      "question": "Hvad er Drift & Sikkerhed?",
+      "keywords": [
+        "drift og sikkerhed",
+        "drift sikkerhed",
+        "arbejdsmiljø",
+        "sikkerhed",
+        "vidensportal",
+        "guides",
+        "artikler",
+        "beregner"
+      ],
+      "answer": "Drift & Sikkerhed er en selvstændig vidensportal med guides, artikler og beregnere om drift, sikkerhed og arbejdsmiljø.",
+      "productIds": [
+        "corporate-screening"
+      ],
+      "links": [
+        {
+          "label": "Gå til Drift & Sikkerhed",
+          "href": "pages/drift-sikkerhed.html"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "question": "Hvilke scanløsninger har I?",
+      "keywords": [
+        "scan",
+        "scanløsning",
+        "scanløsninger",
+        "scanapps",
+        "scanner",
+        "scanne",
+        "qr"
+      ],
+      "answer": "Scanløsningerne er mobilbaserede værktøjer til registrering og dokumentation i hverdagen. Se oversigten, og bemærk statusen på hver:",
+      "productIds": [
+        "safetyscan",
+        "freshscan",
+        "cleantask",
+        "reolscan",
+        "layoutscan",
+        "inventoryscan",
+        "notescan",
+        "surveyscan"
+      ],
+      "links": [
+        {
+          "label": "Om scanløsninger",
+          "href": "pages/scanapps.html"
+        }
+      ]
+    },
+    {
+      "id": "referencer",
+      "question": "Hvem er jeres kunder, og hvad har de sparet?",
+      "keywords": [
+        "kunder",
+        "referencer",
+        "reference",
+        "kundecase",
+        "sparet",
+        "besparelse",
+        "besparelser",
+        "dokumenteret effekt",
+        "resultater",
+        "garanti"
+      ],
+      "answer": "Jeg kan ikke oplyse kundenavne, referencer eller konkrete besparelser her, og jeg vil ikke opfinde dem. Se eksempler på typer af forløb under cases, eller spørg John direkte.",
+      "links": [
+        {
+          "label": "Se cases",
+          "href": "pages/cases.html"
+        },
+        {
+          "label": "Kontakt os",
+          "href": "pages/kontakt.html"
+        }
+      ]
+    },
+    {
+      "id": "kontakt",
+      "question": "Hvordan kontakter jeg jer?",
+      "keywords": [
+        "kontakt",
+        "kontakte",
+        "ringe",
+        "mail",
+        "email",
+        "telefon",
+        "møde",
+        "gennemgang",
+        "book",
+        "snakke"
+      ],
+      "answer": "Du kan booke en uforpligtende gennemgang via kontaktsiden. Her finder du også direkte kontaktoplysninger.",
+      "links": [
+        {
+          "label": "Kontakt os",
+          "href": "pages/kontakt.html"
+        }
+      ]
+    },
+    {
+      "id": "persondata",
+      "question": "Gemmer I mine spørgsmål?",
+      "keywords": [
+        "gemmer",
+        "persondata",
+        "personoplysninger",
+        "gdpr",
+        "privatliv",
+        "data",
+        "cookies",
+        "samtale"
+      ],
+      "answer": "Denne assistent gemmer ikke samtalen, og jeg beder dig om ikke at skrive personoplysninger her. GDPR tænkes ind fra start i vores løsninger, og dataminimering er et princip. Hvordan det ser ud i et konkret projekt, afklares i dialog.",
+      "answerAi": "Dit spørgsmål sendes til vores server for at få et svar, og det gemmes ikke som samtale. Skriv ikke personoplysninger her. GDPR tænkes ind fra start i vores løsninger, og dataminimering er et princip.",
+      "links": [
+        {
+          "label": "Kontakt os",
+          "href": "pages/kontakt.html"
+        }
+      ]
+    },
+    {
+      "id": "hvem-er-du",
+      "question": "Er du en rigtig AI?",
+      "keywords": [
+        "rigtig ai",
+        "chatgpt",
+        "robot",
+        "menneske",
+        "hvem er du",
+        "hvad er nordic ai",
+        "hvordan virker du",
+        "model",
+        "er du ai",
+        "sprogmodel"
+      ],
+      "answer": "Nej, ikke lige nu. Jeg er en FAQ-assistent: jeg finder svar i Nordic Operations' produktregister og vidensbase og henviser til de relevante sider. Jeg opfinder ikke priser, kunder eller funktioner.",
+      "answerAi": "Jeg er en AI-sprogmodel, der svarer ud fra Nordic Operations' produktregister og vidensbase. Svar kan indeholde fejl, så tjek altid vigtige oplysninger hos os. Jeg opfinder ikke priser, kunder eller funktioner."
+    }
+  ]
+}

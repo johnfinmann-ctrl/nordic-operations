@@ -55,5 +55,11 @@ window.NordicDataSource = (function () {
     return loadJSON(root, 'data/documents.json').then((d) => withOverlay('documents', d.documents));
   }
 
-  return { getConfig, getProducts, getCases, getNews, getDocuments, isSupabaseActive: () => cfg.active };
+  // AI Assistant Module V1.0: separat konfigurationsfil (additiv metode, samme mønster).
+  function getAIConfig(root) {
+    if (cfg.active) throw new Error('Supabase-adapter er ikke implementeret endnu.');
+    return loadJSON(root, 'data/nordic-ai.json');
+  }
+
+  return { getConfig, getProducts, getCases, getNews, getDocuments, getAIConfig, isSupabaseActive: () => cfg.active };
 })();

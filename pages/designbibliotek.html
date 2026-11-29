@@ -18,6 +18,7 @@
       text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-2);
     }
   </style>
+  <link rel="stylesheet" href="../css/nordic-ai.css">
 </head>
 <body>
 
@@ -69,6 +70,11 @@
           <div class="dl-demo-label">Modul 6 — Campaign Popup</div>
           <p class="muted" style="max-width:560px;">Deaktiveret som standard på resten af platformen, så den aldrig forstyrrer en besøgende (se <code>data/config.json</code> → <code>campaignPopup.enabled</code>). Herunder vist med eksempel-budskaber, udelukkende til dokumentationsformål.</p>
           <button class="btn btn-secondary" id="demo-cp-trigger" type="button">Vis eksempel på Campaign Popup</button>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 7 — AI Assistant Module V1.0 (Nordic AI)</div>
+          <p class="muted" style="max-width:640px;">Den flydende knap nederst på denne side er modulet i drift. Det er et selvstændigt, genbrugeligt modul (<code>components/nordic-ai.js</code> + <code>css/nordic-ai.css</code> + <code>data/nordic-ai.json</code>) med eget navn, logo, farver, vidensgrundlag, produkter og kontaktoplysninger pr. virksomhed. Uden tilsluttet AI-model fremstår det som en FAQ-assistent. Se <code>docs/nordic-ai-modul.md</code>.</p>
         </div>
 
       </div>
@@ -156,5 +162,6 @@
       });
     });
   </script>
+  <script src="../components/nordic-ai.js"></script>
 </body>
 </html>

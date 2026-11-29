@@ -212,7 +212,7 @@
   position: fixed;
   z-index: 300;
   right: var(--space-3);
-  bottom: var(--space-3);
+  bottom: calc(var(--space-3) + var(--nai-reserved, 0px));
   max-width: 320px;
   background: var(--bg-card);
   border: 1px solid var(--border);
