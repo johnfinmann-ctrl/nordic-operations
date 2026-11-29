@@ -11,16 +11,18 @@
    får den nye version i stedet for en forældet cache.
    ========================================================================== */
 
-const CACHE_VERSION = 'nordic-ops-v1';
+const CACHE_VERSION = 'nordic-ops-v2-design-library';
 
 const SHELL_FILES = [
   './',
   './index.html',
   './css/core.css',
   './css/responsive.css',
+  './css/design-library.css',
   './api/supabase.config.js',
   './api/data-source.js',
   './js/app.js',
+  './js/design-library.js',
   './js/nav.js',
   './js/footer.js',
   './js/products.js',
@@ -28,6 +30,7 @@ const SHELL_FILES = [
   './data/products.json',
   './data/cases.json',
   './data/news.json',
+  './data/documents.json',
   './manifest.json'
 ];
 

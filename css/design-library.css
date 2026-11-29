@@ -1,0 +1,303 @@
+/* ==========================================================================
+   NORDIC OPERATIONS PLATFORM — design-library.css
+   ------------------------------------------------------------------------
+   V4.1 PREMIUM DESIGN SYSTEM — seks genbrugelige designmoduler:
+   Premium Story · Business Split · Cinematic Hero · Campaign Popup ·
+   Premium Cards · Operational App.
+
+   Indlæses EFTER core.css + responsive.css. Bruger udelukkende de
+   eksisterende CSS-variabler fra core.css (farver/fonte/spacing), så
+   modulerne automatisk arver branding pr. kundeinstans — intet her er
+   hardcodet til Nordic Operations specifikt.
+
+   Dokumentation: se docs/design-library.md for konfigurationsmuligheder
+   og genbrugs-eksempler pr. modul.
+
+   Ret KUN her — aldrig i den enkelte side. Nye "temaer" (foto-pladsholdere)
+   tilføjes i .dl-theme-* blokken nederst.
+   ========================================================================== */
+
+/* ---- Fælles: pladsholder-"fotografi" ----------------------------------
+   Der er endnu ikke leveret/godkendt rigtig fotografi. Indtil da bruges
+   elegante, abstrakte gradient-pladsholdere pr. tema (lager, logistik,
+   virksomhed, teknologi, foreningsliv) — ALDRIG en påstand om, at de
+   viser rigtige kunder. Drop et WebP-billede i assets/img/story/<tema>.webp
+   (se docs/design-library.md), så erstattes pladsholderen automatisk
+   uden kodeændringer — <img> ligger altid i DOM'en med onerror-fallback. */
+.dl-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.dl-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dl-photo img[data-dl-missing="true"] { display: none; }
+.dl-photo .dl-photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.dl-photo.dl-kenburns img { animation: dl-kenburns 14s ease-in-out infinite alternate; }
+@keyframes dl-kenburns {
+  0%   { transform: scale(1) translate3d(0,0,0); }
+  100% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-photo.dl-kenburns img { animation: none; }
+}
+
+.dl-theme-warehouse    .dl-photo-fallback { background: linear-gradient(135deg,#0b1220 0%,#1e293b 45%,#334155 100%); }
+.dl-theme-logistics    .dl-photo-fallback { background: linear-gradient(135deg,#0b1220 0%,#1d4ed8 60%,#3b82f6 100%); }
+.dl-theme-business     .dl-photo-fallback { background: linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#475569 100%); }
+.dl-theme-technology   .dl-photo-fallback { background: linear-gradient(135deg,#030712 0%,#1d4ed8 55%,#22c55e 130%); }
+.dl-theme-association  .dl-photo-fallback { background: linear-gradient(135deg,#0b1220 0%,#334155 45%,#1d4ed8 100%); }
+.dl-photo-fallback::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0, transparent 40%),
+                     radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0, transparent 45%);
+}
+.dl-photo-label {
+  position: absolute; bottom: var(--space-2); left: var(--space-2);
+  font-size: var(--fs-xs); color: rgba(255,255,255,0.55);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+/* ---- Pause/stop-kontrol (fælles for Cinematic Hero + Campaign Popup) --- */
+.dl-pause-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(3,7,18,0.55); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; cursor: pointer; backdrop-filter: blur(6px);
+  transition: background var(--transition), border-color var(--transition);
+}
+.dl-pause-btn:hover { background: rgba(3,7,18,0.8); border-color: var(--accent); }
+
+/* ==========================================================================
+   1. CINEMATIC HERO
+   Store fotografier, diskret Ken Burns, skiftende budskaber, navigationspunkter.
+   ========================================================================== */
+.dl-cinematic-hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--bg-card);
+}
+.dl-cinematic-hero .dl-photo { position: absolute; inset: 0; border-radius: 0; min-height: 0; }
+.dl-cinematic-hero video.dl-ch-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.dl-cinematic-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(3,7,18,0.92) 0%, rgba(3,7,18,0.45) 55%, rgba(3,7,18,0.15) 100%);
+  pointer-events: none;
+}
+.dl-ch-slides { position: relative; z-index: 1; width: 100%; padding: var(--space-6) var(--space-4) var(--space-4); }
+.dl-ch-slide {
+  display: none;
+  max-width: 640px;
+}
+.dl-ch-slide.is-active { display: block; animation: dl-fade-up 500ms ease both; }
+@media (prefers-reduced-motion: reduce) { .dl-ch-slide.is-active { animation: none; } }
+@keyframes dl-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.dl-ch-eyebrow { color: var(--accent); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: var(--space-2); }
+.dl-ch-heading { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4xl); line-height: 1.1; margin: 0 0 0.25rem; color: #fff; }
+.dl-ch-subheading { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2xl); color: rgba(255,255,255,0.82); margin: 0 0 var(--space-3); }
+.dl-ch-cta { margin-top: var(--space-3); }
+
+.dl-ch-controls {
+  position: absolute; z-index: 2; right: var(--space-3); bottom: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.dl-ch-dots { display: flex; gap: 8px; }
+.dl-ch-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255,255,255,0.35); border: none; cursor: pointer; padding: 0;
+  transition: background var(--transition), transform var(--transition);
+}
+.dl-ch-dot.is-active { background: #fff; transform: scale(1.25); }
+.dl-ch-dot:hover { background: rgba(255,255,255,0.7); }
+
+@media (max-width: 640px) {
+  .dl-cinematic-hero { min-height: 400px; }
+  .dl-ch-heading { font-size: var(--fs-3xl); }
+  .dl-ch-subheading { font-size: var(--fs-xl); }
+}
+
+/* ==========================================================================
+   2. PREMIUM STORY
+   Store fotografier, elegante overskrifter, korte budskaber, tynde rammer,
+   diskret branding.
+   ========================================================================== */
+.dl-premium-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: stretch;
+  padding: var(--space-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+.dl-premium-story.dl-reverse { direction: rtl; }
+.dl-premium-story.dl-reverse > * { direction: ltr; }
+.dl-ps-visual { min-height: 320px; position: relative; }
+.dl-ps-visual .dl-photo { border: 1px solid var(--border-soft); }
+.dl-ps-brand {
+  position: absolute; top: var(--space-2); left: var(--space-2); z-index: 1;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs);
+  letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.75);
+  padding: 0.3rem 0.65rem; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
+  background: rgba(3,7,18,0.35); backdrop-filter: blur(4px);
+}
+.dl-ps-text { display: flex; flex-direction: column; justify-content: center; padding: var(--space-3); }
+.dl-ps-text h2 { font-size: var(--fs-3xl); margin-bottom: var(--space-2); }
+.dl-ps-text p { font-size: var(--fs-lg); max-width: 480px; }
+
+@media (max-width: 860px) {
+  .dl-premium-story { grid-template-columns: 1fr; }
+  .dl-premium-story.dl-reverse { direction: ltr; }
+  .dl-ps-visual { min-height: 220px; }
+}
+
+/* ==========================================================================
+   3. BUSINESS SPLIT
+   Billede/tekst i opdelt layout, mulighed for skrå opdeling, B2B-udtryk.
+   ========================================================================== */
+.dl-business-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+.dl-business-split.dl-reverse { grid-template-columns: 1fr 1fr; direction: rtl; }
+.dl-business-split.dl-reverse > * { direction: ltr; }
+.dl-bs-visual { min-height: 260px; }
+.dl-bs-visual .dl-photo { border-radius: var(--radius-lg); }
+.dl-business-split.dl-diagonal .dl-bs-visual .dl-photo {
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  border-radius: var(--radius-md);
+}
+.dl-bs-text .eyebrow { margin-bottom: var(--space-1); }
+.dl-bs-text h3 { font-size: var(--fs-2xl); margin-bottom: 0.5rem; }
+.dl-bs-text p { max-width: 460px; }
+.dl-bs-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: var(--space-2); }
+
+@media (max-width: 860px) {
+  .dl-business-split, .dl-business-split.dl-reverse { grid-template-columns: 1fr; direction: ltr; }
+  .dl-business-split.dl-diagonal .dl-bs-visual .dl-photo { clip-path: none; }
+  .dl-bs-visual { min-height: 200px; }
+}
+
+/* ==========================================================================
+   4. CAMPAIGN POPUP
+   3-4 skiftende reklamebudskaber, 4 sek. mellem hvert, tydeligt luk, må
+   aldrig forstyrre den daglige bruger (derfor altid: lukkebar, pausebar,
+   og deaktiveret som standard — se data/config.json → campaignPopup.enabled).
+   ========================================================================== */
+.dl-campaign-popup {
+  position: fixed;
+  z-index: 300;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  max-width: 320px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  padding: var(--space-2);
+  transform: translateY(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.dl-campaign-popup.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.dl-cp-close {
+  position: absolute; top: 6px; right: 8px;
+  background: none; border: none; color: var(--text-muted);
+  font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 4px;
+}
+.dl-cp-close:hover { color: var(--text); }
+.dl-cp-body { display: block; padding-right: var(--space-2); }
+.dl-cp-headline { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-base); margin: 0 0 0.3rem; }
+.dl-cp-message { font-size: var(--fs-sm); margin: 0 0 var(--space-2); color: var(--text-muted); }
+.dl-cp-footer { display: flex; align-items: center; justify-content: space-between; }
+.dl-cp-dots { display: flex; gap: 6px; }
+.dl-cp-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); border: none; cursor: pointer; padding: 0; }
+.dl-cp-dot.is-active { background: var(--accent); }
+.dl-cp-pause { width: 28px; height: 28px; }
+
+@media (max-width: 640px) {
+  .dl-campaign-popup { left: var(--space-2); right: var(--space-2); max-width: none; }
+}
+
+/* ==========================================================================
+   5. PREMIUM CARDS
+   Store billeder, korte overskrifter, maks. 2 linjers beskrivelse,
+   tydelig visuel identitet, klik videre.
+   ========================================================================== */
+.dl-premium-cards { display: grid; gap: var(--space-3); grid-template-columns: repeat(3, 1fr); }
+.dl-premium-cards.dl-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.dl-premium-cards.dl-cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+.dl-pc-card {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: transform var(--transition), border-color var(--transition);
+}
+.dl-pc-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.dl-pc-card .dl-photo { min-height: 160px; border-radius: 0; }
+.dl-pc-body { padding: var(--space-3); }
+.dl-pc-body h3 { font-size: var(--fs-lg); margin-bottom: 0.4rem; }
+.dl-pc-desc {
+  font-size: var(--fs-sm); color: var(--text-muted); margin: 0 0 var(--space-2);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dl-pc-link { font-size: var(--fs-sm); color: var(--accent); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .dl-premium-cards, .dl-premium-cards.dl-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .dl-premium-cards, .dl-premium-cards.dl-cols-4, .dl-premium-cards.dl-cols-2 { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   6. OPERATIONAL APP
+   Funktionalitet før reklame, direkte adgang til arbejdsopgaver, store
+   knapper, minimal scrolling.
+   ========================================================================== */
+.dl-operational-app { display: flex; flex-direction: column; gap: var(--space-2); }
+.dl-oa-title { font-size: var(--fs-lg); color: var(--text-muted); margin-bottom: var(--space-1); }
+.dl-oa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2); }
+.dl-oa-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; min-height: 104px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+  color: var(--text); font-weight: 600; font-size: var(--fs-sm); text-align: center;
+  padding: var(--space-2);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+.dl-oa-btn:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-2px); }
+.dl-oa-icon { font-size: 1.75rem; }
+
+@media (max-width: 640px) {
+  .dl-oa-grid { grid-template-columns: repeat(2, 1fr); }
+  .dl-oa-btn { min-height: 92px; }
+}

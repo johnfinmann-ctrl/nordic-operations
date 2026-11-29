@@ -13,21 +13,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/core.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/design-library.css">
 </head>
 <body>
 
   <header class="site-header"><nav id="site-nav"></nav></header>
 
   <main>
-    <section class="hero">
+    <section style="padding-top:var(--space-4);padding-bottom:var(--space-3);">
       <div class="container">
-        <div class="eyebrow">Nordic Operations</div>
-        <h1>Digitale løsninger, der gør hverdagen enklere.</h1>
-        <p class="lead">Nordic Operations udvikler hjemmesider, apps og digitale værktøjer til virksomheder og foreninger. Vores løsninger udspringer af mange års praktisk erfaring med lager, logistik, drift og ledelse. Vi bygger løsninger, der skaber overblik, reducerer administration og gør arbejdsgange enklere.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="pages/kontakt.html">Book en uforpligtende gennemgang</a>
-          <a class="btn btn-secondary" href="pages/produkter.html">Se vores løsninger</a>
-        </div>
+        <div id="cinematic-hero"></div>
+        <noscript>
+          <h1>Digitale løsninger, der gør hverdagen enklere.</h1>
+          <p>Nordic Operations udvikler hjemmesider, apps og digitale værktøjer til virksomheder og foreninger.</p>
+          <a href="pages/kontakt.html">Book en uforpligtende gennemgang</a> · <a href="pages/produkter.html">Se vores løsninger</a>
+        </noscript>
       </div>
     </section>
 
@@ -36,17 +36,13 @@
         <div class="section-header">
           <div class="eyebrow">Hvad vi laver</div>
         </div>
-        <div class="grid grid-4" id="category-grid"></div>
+        <div id="category-grid"></div>
       </div>
     </section>
 
     <section>
       <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">Derfor Nordic Operations</div>
-          <h2>Vi bygger løsninger, vi selv ville have ønsket fandtes.</h2>
-          <p>Nordic Operations er skabt på baggrund af mange års erfaring fra lager, logistik, produktion, arbejdsmiljø og ledelse. Vi ved, hvor meget tid der går tabt på manuelle processer, regneark og systemer, der ikke arbejder sammen. Derfor udvikler vi enkle digitale løsninger, som medarbejdere faktisk har lyst til at bruge. Vi tror på, at god digitalisering skal gøre arbejdet lettere – ikke mere kompliceret.</p>
-        </div>
+        <div id="premium-story"></div>
       </div>
     </section>
 
@@ -92,19 +88,34 @@
   <script src="api/data-source.js"></script>
   <script src="js/local-cms.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/design-library.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/footer.js"></script>
   <script src="components/install-prompt.js"></script>
   <script>
     NordicPlatform.init(function (config) {
-      var esc = NordicPlatform.escapeHTML;
-      document.getElementById('category-grid').innerHTML = config.categories.map(function (c) {
-        return '<a class="card" href="' + NordicPlatform.ROOT + c.href + '">' +
-          '<div class="icon">' + esc(c.icon) + '</div>' +
-          '<h3>' + esc(c.title) + '</h3>' +
-          '<p style="margin:0;">' + esc(c.summary) + '</p>' +
-        '</a>';
-      }).join('');
+      var root = NordicPlatform.ROOT;
+
+      // ---- Cinematic Hero (modul 3) ----
+      if (config.cinematicHero) {
+        NordicDesignLibrary.renderCinematicHero('cinematic-hero', Object.assign({ root: root }, config.cinematicHero));
+      }
+
+      // ---- Premium Cards (modul 5) anvendt på "Hvad vi laver" ----
+      var items = (config.categories || []).map(function (c) {
+        return { title: c.title, description: c.summary, href: c.href, theme: c.theme, photo: c.photo };
+      });
+      NordicDesignLibrary.renderPremiumCards('category-grid', items, { root: root, columns: 4 });
+
+      // ---- Premium Story (modul 1) anvendt på "Derfor Nordic Operations" ----
+      if (config.premiumStory) {
+        NordicDesignLibrary.renderPremiumStory('premium-story', Object.assign({ root: root }, config.premiumStory));
+      }
+
+      // ---- Campaign Popup (modul 4) — kun hvis eksplicit aktiveret i config ----
+      if (config.campaignPopup) {
+        NordicDesignLibrary.initCampaignPopup(Object.assign({ root: root }, config.campaignPopup));
+      }
     });
   </script>
 </body>

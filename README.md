@@ -53,6 +53,23 @@ Hver side sætter `<html data-root="./">` (roden) eller `<html data-root="../">`
 domænets rod eller i en undermappe (fx GitHub Pages-projektsider:
 `/nordic-operations/`).
 
+## V4.1 — Premium Design System (designbibliotek)
+
+Seks genbrugelige, konfigurerbare designmoduler — Premium Story,
+Business Split, Cinematic Hero, Campaign Popup, Premium Cards,
+Operational App — i `css/design-library.css` + `js/design-library.js`.
+Fuld dokumentation og kodeeksempler: `docs/design-library.md`. Levende
+visuelle eksempler på alle seks: `pages/designbibliotek.html` (intern
+side, ikke i hovednavigationen). Ændrings- og testrapport:
+`docs/v4.1-premium-design-system-rapport.md`.
+
+Anvendt på forsiden (Cinematic Hero + Premium Story + Premium Cards) og
+på produktpræsentation (`pages/produkter.html` + `pages/produkt.html`
+bruger nu Premium Cards hhv. Business Split). Al eksisterende tekst er
+bevaret uændret — kun den visuelle struktur er ny. Campaign Popup og
+Operational App er bygget og dokumenteret, men ikke aktiveret/koblet på
+nogen side endnu (se rapporten for hvorfor).
+
 ## v3.0 — Master Platform-fundament
 
 Se `docs/v3-fundament-aendringsoversigt.md` for den fulde liste over,

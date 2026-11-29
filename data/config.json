@@ -218,28 +218,83 @@
       "icon": "💻",
       "title": "Hjemmesider",
       "summary": "Flere henvendelser og et stærkere førstehåndsindtryk.",
-      "href": "pages/hjemmeside.html"
+      "href": "pages/hjemmeside.html",
+      "theme": "technology"
     },
     {
       "id": "medlemsloesninger",
       "icon": "👥",
       "title": "Medlemsløsninger",
       "summary": "Mindre administration for bestyrelsen, bedre service for medlemmerne.",
-      "href": "pages/medlemsloesning.html"
+      "href": "pages/medlemsloesning.html",
+      "theme": "association"
     },
     {
       "id": "apps",
       "icon": "📱",
       "title": "Apps og PWA",
       "summary": "Hurtigere registreringer, mindre papirarbejde.",
-      "href": "pages/scanapps.html"
+      "href": "pages/scanapps.html",
+      "theme": "logistics"
     },
     {
       "id": "vaerktojer",
       "icon": "🛠️",
       "title": "Digitale værktøjer",
       "summary": "Bedre beslutninger på et solidt regnestykke.",
-      "href": "pages/businesscase.html"
+      "href": "pages/businesscase.html",
+      "theme": "business"
     }
-  ]
+  ],
+  "_designLibraryNote": "V4.1 — nyt, additivt afsnit til Premium Design System (css/design-library.css + js/design-library.js). Rører ikke øvrige nøgler ovenfor. 'photo' peger på en WebP-fil der endnu ikke er leveret/godkendt — indtil da vises et tema-pladsholder automatisk, se docs/design-library.md.",
+  "cinematicHero": {
+    "eyebrow": "Nordic Operations",
+    "autoplayMs": 6000,
+    "kenBurns": true,
+    "slides": [
+      {
+        "heading": "Digitalisering.",
+        "subheading": "Med praktisk erfaring.",
+        "theme": "warehouse",
+        "photo": "assets/img/story/lager.webp",
+        "cta": { "label": "Se vores løsninger", "href": "pages/produkter.html" }
+      },
+      {
+        "heading": "Din hjemmeside.",
+        "subheading": "Din app. Dit ejerskab.",
+        "theme": "technology",
+        "photo": "assets/img/story/teknologi.webp",
+        "cta": { "label": "Se Hjemmesider", "href": "pages/hjemmeside.html" }
+      },
+      {
+        "heading": "Mindre administration.",
+        "subheading": "Mere overblik.",
+        "theme": "association",
+        "photo": "assets/img/story/foreningsliv.webp",
+        "cta": { "label": "Se Medlemsløsninger", "href": "pages/medlemsloesning.html" }
+      },
+      {
+        "heading": "Fra idé til digital løsning.",
+        "subheading": "",
+        "theme": "logistics",
+        "photo": "assets/img/story/logistik.webp",
+        "cta": { "label": "Book en uforpligtende gennemgang", "href": "pages/kontakt.html" }
+      }
+    ]
+  },
+  "premiumStory": {
+    "eyebrow": "Derfor Nordic Operations",
+    "heading": "Vi bygger løsninger, vi selv ville have ønsket fandtes.",
+    "body": "Nordic Operations er skabt på baggrund af mange års erfaring fra lager, logistik, produktion, arbejdsmiljø og ledelse. Vi ved, hvor meget tid der går tabt på manuelle processer, regneark og systemer, der ikke arbejder sammen. Derfor udvikler vi enkle digitale løsninger, som medarbejdere faktisk har lyst til at bruge. Vi tror på, at god digitalisering skal gøre arbejdet lettere – ikke mere kompliceret.",
+    "theme": "business",
+    "photo": "assets/img/story/virksomhed.webp",
+    "brandLabel": "Nordic Operations"
+  },
+  "campaignPopup": {
+    "enabled": false,
+    "_note": "Bevidst slået fra som standard, så den aldrig forstyrrer den daglige bruger (krav fra V4.1-briefet). Sæt enabled:true og udfyld messages for at aktivere ved en konkret kampagne.",
+    "rotateMs": 4000,
+    "dismissKey": "no_cp_dismissed",
+    "messages": []
+  }
 }

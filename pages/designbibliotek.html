@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="da" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designbibliotek | Nordic Operations</title>
+  <meta name="description" content="Visuelle eksempler på Nordic Operations' genbrugelige designbibliotek: Premium Story, Business Split, Cinematic Hero, Campaign Popup, Premium Cards og Operational App.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/design-library.css">
+  <style>
+    .dl-demo-block { margin-bottom: var(--space-5); }
+    .dl-demo-label {
+      font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header"><nav id="site-nav"></nav></header>
+
+  <main>
+    <section class="hero" style="padding-bottom:var(--space-3);">
+      <div class="container">
+        <div class="eyebrow">Internt / udviklerdokumentation</div>
+        <h1>Designbibliotek — V4.1 Premium Design System</h1>
+        <p class="lead">Seks genbrugelige designmoduler, bygget til at kunne genbruges på Nordic Operations' egne og fremtidige kunders hjemmesider og PWA-løsninger. Fuld konfigurationsdokumentation ligger i <code>docs/design-library.md</code>. Denne side er ikke en del af den offentlige navigation og er markeret <code>noindex</code>.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="container">
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 1 — Cinematic Hero</div>
+          <div id="demo-cinematic-hero"></div>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 2 — Premium Story</div>
+          <div id="demo-premium-story"></div>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 3 — Business Split (standard)</div>
+          <div id="demo-business-split"></div>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 3b — Business Split (skrå opdeling, omvendt)</div>
+          <div id="demo-business-split-diagonal"></div>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 4 — Premium Cards</div>
+          <div id="demo-premium-cards"></div>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 5 — Operational App</div>
+          <div id="demo-operational-app"></div>
+        </div>
+
+        <div class="dl-demo-block">
+          <div class="dl-demo-label">Modul 6 — Campaign Popup</div>
+          <p class="muted" style="max-width:560px;">Deaktiveret som standard på resten af platformen, så den aldrig forstyrrer en besøgende (se <code>data/config.json</code> → <code>campaignPopup.enabled</code>). Herunder vist med eksempel-budskaber, udelukkende til dokumentationsformål.</p>
+          <button class="btn btn-secondary" id="demo-cp-trigger" type="button">Vis eksempel på Campaign Popup</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="../api/supabase.config.js"></script>
+  <script src="../api/data-source.js"></script>
+  <script src="../js/local-cms.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/design-library.js"></script>
+  <script src="../components/install-prompt.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/footer.js"></script>
+  <script>
+    NordicPlatform.init(function (config) {
+      var root = NordicPlatform.ROOT;
+      var DL = NordicDesignLibrary;
+
+      // Modul 1 — Cinematic Hero (samme konfiguration som forsiden)
+      DL.renderCinematicHero('demo-cinematic-hero', Object.assign({ root: root }, config.cinematicHero));
+
+      // Modul 2 — Premium Story (samme konfiguration som forsiden)
+      DL.renderPremiumStory('demo-premium-story', Object.assign({ root: root }, config.premiumStory));
+
+      // Modul 3 — Business Split, standard-eksempel
+      DL.renderBusinessSplit('demo-business-split', {
+        root: root,
+        eyebrow: 'Eksempel — B2B-produktpræsentation',
+        heading: 'Business Split med lige opdeling',
+        body: 'Velegnet til produktpræsentationer: billede i den ene side, tekst, badges og én CTA i den anden. Bruges på hver produktsides hero.',
+        theme: 'logistics',
+        badges: ['Eksempel'],
+        cta: { label: 'Se et rigtigt produkt', href: 'pages/produkter.html' }
+      });
+
+      // Modul 3b — Business Split, skrå + omvendt
+      DL.renderBusinessSplit('demo-business-split-diagonal', {
+        root: root,
+        eyebrow: 'Eksempel — alternativ variant',
+        heading: 'Skrå opdeling og omvendt rækkefølge',
+        body: 'Samme modul, konfigureret med diagonal:true og reverse:true — til variation mellem produktsider, så de ikke fremstår ensartede.',
+        theme: 'technology',
+        badges: ['diagonal', 'reverse'],
+        cta: { label: 'Dokumentation', href: 'pages/designbibliotek.html' }
+      });
+      document.getElementById('demo-business-split-diagonal').classList.add('dl-diagonal', 'dl-reverse');
+
+      // Modul 4 — Premium Cards, eksempel-items på tværs af alle fem temaer
+      DL.renderPremiumCards('demo-premium-cards', [
+        { title: 'Lager & drift', description: 'Store billeder, kort overskrift, maks. to linjers tekst.', href: 'pages/produkter.html', theme: 'warehouse' },
+        { title: 'Logistik', description: 'Klik videre til produkt eller løsning — tydelig visuel identitet.', href: 'pages/produkter.html', theme: 'logistics' },
+        { title: 'Virksomhed', description: 'Professionelt B2B-udtryk med ensartede, men ikke ens, kort.', href: 'pages/produkter.html', theme: 'business' },
+        { title: 'Teknologi', description: 'Bruges blandt andet til "Hvad vi laver" på forsiden.', href: 'pages/produkter.html', theme: 'technology' }
+      ], { root: root, columns: 4 });
+
+      // Modul 5 — Operational App (funktionalitet før reklame, store knapper)
+      DL.renderOperationalApp('demo-operational-app', {
+        root: root,
+        title: 'Eksempel: dagens opgaver',
+        actions: [
+          { icon: '📋', label: 'Nyt eftersyn', href: 'pages/produkter.html' },
+          { icon: '📷', label: 'Scan dokument', href: 'pages/produkter.html' },
+          { icon: '📊', label: 'Se rapport', href: 'pages/produkter.html' },
+          { icon: '⚙️', label: 'Indstillinger', href: 'pages/produkter.html' }
+        ]
+      });
+
+      // Modul 6 — Campaign Popup, manuel demo-udløsning (aldrig automatisk i produktion)
+      document.getElementById('demo-cp-trigger').addEventListener('click', function () {
+        try { sessionStorage.removeItem('no_cp_dismissed_demo'); } catch (e) {}
+        DL.initCampaignPopup({
+          root: root,
+          enabled: true,
+          dismissKey: 'no_cp_dismissed_demo',
+          rotateMs: 4000,
+          messages: [
+            { headline: 'Nyt: Corporate Screening', message: 'Uvildige driftseftersyn til SMV’er.', href: 'pages/produkter.html' },
+            { headline: 'Book en gennemgang', message: 'Uforpligtende snak om jeres digitalisering.', href: 'pages/kontakt.html' },
+            { headline: 'Drift & Sikkerhed', message: 'Guides og beregnere, samlet ét sted.', href: 'pages/drift-sikkerhed.html' }
+          ]
+        });
+      });
+    });
+  </script>
+</body>
+</html>
